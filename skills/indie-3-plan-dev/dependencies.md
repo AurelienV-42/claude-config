@@ -1,0 +1,151 @@
+# Dependencies
+
+Expo SDK 54 compatible versions. Install conditionally based on user answers.
+
+**Important**: Always use the latest Expo SDK. Before scaffolding, run `npm view expo version` to confirm. After all deps are installed, run `npx expo install --fix` to align versions.
+
+## Core (always install)
+
+```bash
+# Navigation
+npx expo install expo-router expo-linking expo-constants expo-status-bar react-native-screens react-native-safe-area-context
+
+# Styling
+npm install nativewind tailwindcss@^3.4 postcss autoprefixer
+npx expo install react-native-reanimated react-native-worklets
+
+# UI essentials
+npx expo install expo-haptics expo-image react-native-gesture-handler expo-font
+npm install @lodev09/react-native-true-sheet lucide-react-native react-native-svg
+npm install sonner-native clsx
+
+# Animation deps (for AnimatedHeaderScrollView, CircularLoader)
+npx expo install expo-linear-gradient expo-blur
+npm install @react-native-masked-view/masked-view react-native-easing-gradient
+
+# Storage
+npx expo install expo-secure-store @react-native-async-storage/async-storage
+```
+
+## State Management (always)
+
+```bash
+npm install zustand
+```
+
+## Backend: Supabase (if backend=supabase)
+
+```bash
+npm install @supabase/supabase-js @tanstack/react-query
+npm install @react-native-community/netinfo
+```
+
+## Local DB: SQLite (if backend=local)
+
+```bash
+npx expo install expo-sqlite
+```
+
+## Auth (conditional)
+
+```bash
+# If auth includes Apple
+npx expo install expo-apple-authentication
+
+# If auth includes Google
+npx expo install expo-auth-session expo-crypto expo-web-browser
+
+# If auth includes magic link
+# No extra deps — handled by Supabase
+```
+
+## Payments (if monetization != free)
+
+```bash
+npm install react-native-purchases
+```
+
+## i18n (if multi-language)
+
+```bash
+npm install i18next react-i18next
+npx expo install expo-localization
+```
+
+## Image Handling (conditional)
+
+```bash
+# If camera+gallery
+npx expo install expo-image-picker expo-camera expo-media-library expo-image-manipulator
+
+# If gallery only
+npx expo install expo-image-picker expo-image-manipulator
+```
+
+## Charts (if needed)
+
+```bash
+npm install victory-native
+```
+
+## Lists (if large lists)
+
+```bash
+npm install @shopify/flash-list
+```
+
+## OTA Updates (if enabled)
+
+```bash
+npx expo install expo-updates
+```
+
+## Error Tracking (if sentry)
+
+```bash
+npx expo install @sentry/react-native
+```
+
+## Notifications (if push notifications in BUSINESS.md)
+
+```bash
+npx expo install expo-notifications expo-device
+```
+
+## Clipboard (if needed)
+
+```bash
+npx expo install expo-clipboard
+```
+
+## Dev Dependencies (always)
+
+```bash
+npm install -D typescript @types/react @types/react-native
+npm install -D eslint @eslint/js typescript-eslint eslint-plugin-react eslint-plugin-react-hooks
+npm install -D prettier eslint-config-prettier eslint-plugin-prettier
+npm install -D jest @jest/types ts-jest @testing-library/react-native @testing-library/jest-native
+npm install -D husky lint-staged @commitlint/cli @commitlint/config-conventional
+npm install -D @types/jest
+```
+
+## Scripts (package.json)
+
+```json
+{
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "lint": "eslint src/",
+    "lint:fix": "eslint src/ --fix",
+    "typecheck": "tsc --noEmit",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "check": "npm run lint && npm run typecheck && npm run test",
+    "format": "prettier --write 'src/**/*.{ts,tsx}'",
+    "prepare": "husky"
+  }
+}
+```

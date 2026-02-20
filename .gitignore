@@ -1,0 +1,31 @@
+# Conversation history & session data
+history.jsonl
+projects/
+debug/
+file-history/
+plans/
+shell-snapshots/
+session-env/
+
+# Caches
+cache/
+paste-cache/
+ide/
+.DS_Store
+
+# Telemetry & stats
+stats-cache.json
+statsig/
+telemetry/
+usage-data/
+
+# Session task lists
+todos/
+tasks/
+teams/
+
+# Auto-generated
+backups/
+plugins/
+chrome/
+agent-memory/
