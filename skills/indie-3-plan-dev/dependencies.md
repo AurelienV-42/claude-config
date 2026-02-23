@@ -1,6 +1,6 @@
 # Dependencies
 
-Expo SDK 54 compatible versions. Install conditionally based on user answers.
+Install conditionally based on user answers.
 
 **Important**: Always use the latest Expo SDK. Before scaffolding, run `npm view expo version` to confirm. After all deps are installed, run `npx expo install --fix` to align versions.
 
@@ -104,6 +104,9 @@ npx expo install expo-updates
 
 ```bash
 npx expo install @sentry/react-native
+# Hoist promise polyfill for Metro (Sentry requires promise/setimmediate/done,
+# but RN 0.81+ nests it inside react-native/node_modules/)
+npm install promise
 ```
 
 ## Notifications (if push notifications in BUSINESS.md)
@@ -124,9 +127,8 @@ npx expo install expo-clipboard
 npm install -D typescript @types/react @types/react-native
 npm install -D eslint @eslint/js typescript-eslint eslint-plugin-react eslint-plugin-react-hooks
 npm install -D prettier eslint-config-prettier eslint-plugin-prettier
-npm install -D jest @jest/types ts-jest @testing-library/react-native @testing-library/jest-native
+npm install -D vitest @testing-library/react-native
 npm install -D husky lint-staged @commitlint/cli @commitlint/config-conventional
-npm install -D @types/jest
 ```
 
 ## Scripts (package.json)
@@ -141,8 +143,8 @@ npm install -D @types/jest
     "lint": "eslint src/",
     "lint:fix": "eslint src/ --fix",
     "typecheck": "tsc --noEmit",
-    "test": "jest",
-    "test:watch": "jest --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "check": "npm run lint && npm run typecheck && npm run test",
     "format": "prettier --write 'src/**/*.{ts,tsx}'",
     "prepare": "husky"

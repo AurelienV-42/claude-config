@@ -9,7 +9,7 @@ Optionally: `/review ./src/app/(tabs)/index.tsx` to review a specific file or di
 
 ## Output
 
-Inline findings + summary report printed to console. No file written unless `--fix` flag is passed.
+Inline findings + summary report printed to console.
 
 ## Workflow
 

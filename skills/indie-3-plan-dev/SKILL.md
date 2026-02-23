@@ -173,7 +173,7 @@ From patterns.md component templates:
 - `src/components/ui/connectivity-banners.tsx` — Only if backend (NetInfo + health check)
 
 All animated components and TrueSheet internals use `StyleSheet.create()`, not NativeWind.
-Always use `clsx` for conditional classNames.
+Always use `cn()` from `src/lib/cn` for conditional classNames.
 Always add `hitSlop` to icon-only and small text touchables.
 
 ### 12. Generate Legal Docs
@@ -245,7 +245,6 @@ Then **customize** each file with project-specific content:
 - **High Priority**: Core data layer (services, types), main screens with real data, core user flows
 - **Medium Priority**: Payments/paywall (with legal requirements), onboarding, settings, notifications, history
 - **Low Priority**: Animations polish, accessibility, performance optimization
-- **Testing (via Simulator MCP)**: One test item per user flow from BUSINESS.md
 - **Completed**: Mark scaffold items as done `[x]`
 
 **`.ralph/specs/requirements.md`**: Copy relevant sections from BUSINESS.md.
@@ -280,8 +279,9 @@ git commit -m "feat: initial project scaffold"
 - Every screen wrapped in SafeAreaView (from react-native-safe-area-context)
 - Screens with inputs: KeyboardAvoidingView
 - Use TrueSheet for overlays < 70% screen. Modal only for full-page flows
-- Use `clsx` for all conditional classNames (never template literals)
+- Use `cn()` from `src/lib/cn` for all conditional classNames (never template literals)
 - Use `StyleSheet` for Reanimated animations and TrueSheet (not NativeWind)
 - Use `sonner-native` for toasts (not react-native-toast-message)
 - Add `hitSlop` to all icon-only and small text touchables
+- Always create `src/lib/cn.ts` (clsx wrapper for className concatenation)
 - `npm run check` must pass before committing

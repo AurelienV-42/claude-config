@@ -65,6 +65,7 @@ Folder structure and layout templates for Expo Router projects.
 │   │   └── [entity]/
 │   │       └── use-[entity].ts    # TanStack Query hooks
 │   ├── lib/
+│   │   ├── cn.ts                  # clsx wrapper for className
 │   │   ├── haptics.ts
 │   │   ├── toast.ts               # sonner-native wrapper
 │   │   ├── logger.ts
@@ -101,8 +102,8 @@ Folder structure and layout templates for Expo Router projects.
 ├── eas.json
 ├── eslint.config.js
 ├── global.css
-├── jest.config.js
-├── jest.setup.ts
+├── vitest.config.ts
+├── vitest.setup.ts
 ├── metro.config.js
 ├── nativewind-env.d.ts
 ├── package.json
@@ -127,15 +128,15 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Toaster } from 'sonner-native';
 // If Supabase:
 // import { QueryClientProvider } from '@tanstack/react-query';
-// import { queryClient } from 'src/lib/query-client';
+// import { queryClient } from '@/lib/query-client';
 // If Sentry:
-// import { Sentry } from 'src/lib/sentry';
-// import { initSentry } from 'src/lib/sentry';
+// import { Sentry } from '@/lib/sentry';
+// import { initSentry } from '@/lib/sentry';
 // If RevenueCat:
-// import { initRevenueCat } from 'src/lib/revenue-cat';
+// import { initRevenueCat } from '@/lib/revenue-cat';
 // If backend:
-// import { ConnectivityBanners } from 'src/components/ui/connectivity-banners';
-import 'src/lib/i18n';
+// import { ConnectivityBanners } from '@/components/ui/connectivity-banners';
+import '@/lib/i18n';
 import '../../global.css';
 
 function RootLayout(): React.ReactElement {
@@ -193,7 +194,7 @@ export default function AuthLayout(): React.ReactElement {
 ```typescript
 import { Tabs } from 'expo-router';
 import { {{icons}} } from 'lucide-react-native';
-import { colors } from 'src/theme/tokens';
+import { colors } from '@/theme/tokens';
 
 export default function TabLayout(): React.ReactElement {
   return (
@@ -245,7 +246,7 @@ export default function ModalLayout(): React.ReactElement {
 ```typescript
 import { Redirect } from 'expo-router';
 // If auth:
-// import { useAuthStore } from 'src/stores/auth-store';
+// import { useAuthStore } from '@/stores/auth-store';
 
 export default function Index(): React.ReactElement {
   // If auth:
@@ -264,7 +265,7 @@ Every screen wraps in SafeAreaView. If it has inputs, wrap in KeyboardAvoidingVi
 import { View, Text, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
-import { BackButton } from 'src/components/ui/back-button';
+import { BackButton } from '@/components/ui/back-button';
 
 export default function SettingsScreen(): React.ReactElement {
   const { t } = useTranslation();
@@ -291,7 +292,7 @@ export default function SettingsScreen(): React.ReactElement {
 import { View, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
-import { CloseButton } from 'src/components/ui/close-button';
+import { CloseButton } from '@/components/ui/close-button';
 
 export default function PaywallScreen(): React.ReactElement {
   const { t } = useTranslation();
@@ -354,7 +355,7 @@ export const useProStore = create<ProStore>((set) => ({
 import { Pressable, Text } from 'react-native';
 import { useRouter } from 'expo-router';
 import { ChevronLeft } from 'lucide-react-native';
-import { colors } from 'src/theme/tokens';
+import { colors } from '@/theme/tokens';
 
 export function BackButton(): React.ReactElement {
   const router = useRouter();
@@ -373,7 +374,7 @@ export function BackButton(): React.ReactElement {
 import { Pressable } from 'react-native';
 import { useRouter } from 'expo-router';
 import { X } from 'lucide-react-native';
-import { colors } from 'src/theme/tokens';
+import { colors } from '@/theme/tokens';
 
 export function CloseButton(): React.ReactElement {
   const router = useRouter();

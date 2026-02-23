@@ -156,7 +156,11 @@ Ensure `.env`, `.env.local`, `.env.production` are in `.gitignore`.
     "strict": true,
     "baseUrl": ".",
     "paths": {
-      "src/*": ["src/*"]
+      "@/*": ["src/*"],
+      "@shared/*": ["src/shared/*"],
+      "@features/*": ["src/features/*"],
+      "@theme/*": ["src/theme/*"],
+      "@i18n/*": ["src/i18n/*"]
     }
   },
   "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts", "nativewind-env.d.ts"]
@@ -344,46 +348,56 @@ module.exports = [
     },
   },
   {
-    ignores: ['node_modules/', '.expo/', 'babel.config.js', 'metro.config.js', 'tailwind.config.js', 'jest.config.js', 'eslint.config.js', 'commitlint.config.js'],
+    ignores: ['node_modules/', '.expo/', 'babel.config.js', 'metro.config.js', 'tailwind.config.js', 'vitest.config.ts', 'eslint.config.js', 'commitlint.config.js'],
   },
 ];
 ```
 
-## jest.config.js
+## vitest.config.ts
 
-```javascript
-module.exports = {
-  preset: 'jest-expo',
-  setupFilesAfterSetup: ['./jest.setup.ts'],
-  transformIgnorePatterns: [
-    'node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@sentry/react-native|native-base|react-native-svg|nativewind|react-native-reanimated|@lodev09/react-native-true-sheet|sonner-native)',
-  ],
-  moduleNameMapper: {
-    '^src/(.*)$': '<rootDir>/src/$1',
+```typescript
+import { defineConfig } from 'vitest/config';
+import path from 'path';
+
+export default defineConfig({
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, 'src'),
+      '@shared': path.resolve(__dirname, 'src/shared'),
+      '@features': path.resolve(__dirname, 'src/features'),
+      '@theme': path.resolve(__dirname, 'src/theme'),
+      '@i18n': path.resolve(__dirname, 'src/i18n'),
+    },
   },
-  collectCoverageFrom: [
-    'src/**/*.{ts,tsx}',
-    '!src/**/*.d.ts',
-    '!src/app/**/_layout.tsx',
-  ],
-};
+  test: {
+    globals: true,
+    setupFiles: ['./vitest.setup.ts'],
+    include: ['src/**/*.test.{ts,tsx}'],
+    coverage: {
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: ['src/**/*.d.ts', 'src/app/**/_layout.tsx'],
+    },
+  },
+});
 ```
 
-## jest.setup.ts
+## vitest.setup.ts
 
 Reanimated v4 compatible. Must include ALL animation entries used in components.
 
 ```typescript
-jest.mock('react-native-reanimated', () => {
+import { vi } from 'vitest';
+
+vi.mock('react-native-reanimated', () => {
   const { View, Text, Image, ScrollView, FlatList } = require('react-native');
   const animEntry = () => ({
-    duration: jest.fn().mockReturnThis(),
-    delay: jest.fn().mockReturnThis(),
+    duration: vi.fn().mockReturnThis(),
+    delay: vi.fn().mockReturnThis(),
   });
   return {
     __esModule: true,
     default: {
-      call: jest.fn(),
+      call: vi.fn(),
       createAnimatedComponent: (c: unknown) => c,
       View,
       Text,
@@ -391,48 +405,48 @@ jest.mock('react-native-reanimated', () => {
       ScrollView,
       FlatList,
     },
-    useSharedValue: jest.fn((v: unknown) => ({ value: v })),
-    useAnimatedStyle: jest.fn(() => ({})),
-    useAnimatedScrollHandler: jest.fn(() => jest.fn()),
-    withSpring: jest.fn((v: unknown) => v),
-    withTiming: jest.fn((v: unknown) => v),
-    withRepeat: jest.fn((v: unknown) => v),
-    withSequence: jest.fn((...args: unknown[]) => args[0]),
-    interpolate: jest.fn((v: unknown) => v),
-    interpolateColor: jest.fn(() => '#000'),
+    useSharedValue: vi.fn((v: unknown) => ({ value: v })),
+    useAnimatedStyle: vi.fn(() => ({})),
+    useAnimatedScrollHandler: vi.fn(() => vi.fn()),
+    withSpring: vi.fn((v: unknown) => v),
+    withTiming: vi.fn((v: unknown) => v),
+    withRepeat: vi.fn((v: unknown) => v),
+    withSequence: vi.fn((...args: unknown[]) => args[0]),
+    interpolate: vi.fn((v: unknown) => v),
+    interpolateColor: vi.fn(() => '#000'),
     Extrapolation: { CLAMP: 'clamp' },
     FadeIn: animEntry(),
     FadeInDown: animEntry(),
     FadeOut: animEntry(),
     SlideInDown: animEntry(),
     SlideOutDown: animEntry(),
-    Easing: { bezier: jest.fn() },
+    Easing: { bezier: vi.fn() },
     createAnimatedComponent: (c: unknown) => c,
   };
 });
 
-jest.mock('react-native-worklets', () => ({}));
+vi.mock('react-native-worklets', () => ({}));
 
-jest.mock('expo-haptics', () => ({
-  impactAsync: jest.fn(),
-  notificationAsync: jest.fn(),
-  selectionAsync: jest.fn(),
+vi.mock('expo-haptics', () => ({
+  impactAsync: vi.fn(),
+  notificationAsync: vi.fn(),
+  selectionAsync: vi.fn(),
   ImpactFeedbackStyle: { Light: 'light', Medium: 'medium', Heavy: 'heavy' },
   NotificationFeedbackType: { Success: 'success', Warning: 'warning', Error: 'error' },
 }));
 
-jest.mock('expo-font', () => ({
+vi.mock('expo-font', () => ({
   useFonts: () => [true, null],
   isLoaded: () => true,
 }));
 
-jest.mock('expo-splash-screen', () => ({
-  preventAutoHideAsync: jest.fn(),
-  hideAsync: jest.fn(),
+vi.mock('expo-splash-screen', () => ({
+  preventAutoHideAsync: vi.fn(),
+  hideAsync: vi.fn(),
 }));
 
-jest.mock('expo-router', () => ({
-  useRouter: () => ({ push: jest.fn(), back: jest.fn(), replace: jest.fn() }),
+vi.mock('expo-router', () => ({
+  useRouter: () => ({ push: vi.fn(), back: vi.fn(), replace: vi.fn() }),
   useLocalSearchParams: () => ({}),
   useSegments: () => [],
   Link: 'Link',
@@ -440,7 +454,7 @@ jest.mock('expo-router', () => ({
   Tabs: { Screen: 'Screen' },
 }));
 
-jest.mock('@lodev09/react-native-true-sheet', () => {
+vi.mock('@lodev09/react-native-true-sheet', () => {
   const { forwardRef } = require('react');
   const { View } = require('react-native');
   return {
@@ -449,39 +463,39 @@ jest.mock('@lodev09/react-native-true-sheet', () => {
 });
 
 // If expo-sqlite:
-// jest.mock('expo-sqlite', () => ({
-//   openDatabaseSync: jest.fn(),
-//   useSQLiteContext: jest.fn(),
+// vi.mock('expo-sqlite', () => ({
+//   openDatabaseSync: vi.fn(),
+//   useSQLiteContext: vi.fn(),
 //   SQLiteProvider: ({ children }: { children: React.ReactNode }) => children,
 // }));
 
 // If expo-notifications:
-// jest.mock('expo-notifications', () => ({
-//   requestPermissionsAsync: jest.fn().mockResolvedValue({ status: 'granted' }),
-//   getPermissionsAsync: jest.fn().mockResolvedValue({ status: 'granted' }),
-//   setNotificationHandler: jest.fn(),
-//   scheduleNotificationAsync: jest.fn().mockResolvedValue('mock-id'),
-//   cancelScheduledNotificationAsync: jest.fn().mockResolvedValue(undefined),
+// vi.mock('expo-notifications', () => ({
+//   requestPermissionsAsync: vi.fn().mockResolvedValue({ status: 'granted' }),
+//   getPermissionsAsync: vi.fn().mockResolvedValue({ status: 'granted' }),
+//   setNotificationHandler: vi.fn(),
+//   scheduleNotificationAsync: vi.fn().mockResolvedValue('mock-id'),
+//   cancelScheduledNotificationAsync: vi.fn().mockResolvedValue(undefined),
 //   SchedulableTriggerInputTypes: { TIME_INTERVAL: 'timeInterval' },
 // }));
 
 // If RevenueCat:
-// jest.mock('react-native-purchases', () => ({
-//   configure: jest.fn(),
-//   getCustomerInfo: jest.fn().mockResolvedValue({ entitlements: { active: {} } }),
-//   getOfferings: jest.fn().mockResolvedValue({ current: null }),
-//   purchasePackage: jest.fn(),
-//   restorePurchases: jest.fn().mockResolvedValue({ entitlements: { active: {} } }),
+// vi.mock('react-native-purchases', () => ({
+//   configure: vi.fn(),
+//   getCustomerInfo: vi.fn().mockResolvedValue({ entitlements: { active: {} } }),
+//   getOfferings: vi.fn().mockResolvedValue({ current: null }),
+//   purchasePackage: vi.fn(),
+//   restorePurchases: vi.fn().mockResolvedValue({ entitlements: { active: {} } }),
 // }));
 
 // If clipboard:
-// jest.mock('expo-clipboard', () => ({
-//   setStringAsync: jest.fn(),
-//   getStringAsync: jest.fn().mockResolvedValue(''),
+// vi.mock('expo-clipboard', () => ({
+//   setStringAsync: vi.fn(),
+//   getStringAsync: vi.fn().mockResolvedValue(''),
 // }));
 
 // If @react-native-community/slider:
-// jest.mock('@react-native-community/slider', () => 'Slider');
+// vi.mock('@react-native-community/slider', () => 'Slider');
 ```
 
 ## commitlint.config.js

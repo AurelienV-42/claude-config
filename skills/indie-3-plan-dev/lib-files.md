@@ -4,6 +4,16 @@ All `src/lib/*.ts` files. Create conditionally based on user answers.
 
 ## Always Create
 
+### cn.ts
+
+```typescript
+import { clsx, type ClassValue } from 'clsx';
+
+export function cn(...inputs: ClassValue[]): string {
+  return clsx(inputs);
+}
+```
+
 ### haptics.ts
 
 ```typescript
@@ -44,7 +54,7 @@ Uses `sonner-native` (NOT `react-native-toast-message`).
 
 ```typescript
 import { toast } from 'sonner-native';
-import { notificationSuccess, notificationError, notificationWarning } from 'src/lib/haptics';
+import { notificationSuccess, notificationError, notificationWarning } from '@/lib/haptics';
 
 type ToastType = 'success' | 'error' | 'info';
 
@@ -222,8 +232,8 @@ export async function cancelNotification(): Promise<void> {
 ```typescript
 import { createClient } from '@supabase/supabase-js';
 import * as SecureStore from 'expo-secure-store';
-import { env } from 'src/lib/env';
-import { Database } from 'src/types/database';
+import { env } from '@/lib/env';
+import { Database } from '@/types/database';
 
 const ExpoSecureStoreAdapter = {
   getItem: (key: string): Promise<string | null> => {
@@ -278,7 +288,7 @@ export const queryClient = new QueryClient({
 
 ```typescript
 import * as Sentry from '@sentry/react-native';
-import { env } from 'src/lib/env';
+import { env } from '@/lib/env';
 
 export function initSentry(): void {
   if (!env.SENTRY_DSN) return;
@@ -316,8 +326,8 @@ export { Sentry };
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { getLocales } from 'expo-localization';
-import en from 'src/locales/en.json';
-import fr from 'src/locales/fr.json';
+import en from '@/locales/en.json';
+import fr from '@/locales/fr.json';
 
 const deviceLanguage = getLocales()[0]?.languageCode ?? 'en';
 
@@ -342,8 +352,8 @@ export default i18n;
 
 ```typescript
 import Purchases, { PurchasesOffering } from 'react-native-purchases';
-import { env } from 'src/lib/env';
-import * as logger from 'src/lib/logger';
+import { env } from '@/lib/env';
+import * as logger from '@/lib/logger';
 
 export async function initRevenueCat(): Promise<void> {
   if (!env.REVENUECAT_API_KEY) return;
@@ -405,7 +415,7 @@ export async function restorePurchases(): Promise<boolean> {
 ```typescript
 import { useRouter } from 'expo-router';
 import { useCallback } from 'react';
-import { useProStore } from 'src/stores/pro-store';
+import { useProStore } from '@/stores/pro-store';
 
 export function useProGate(): (action: () => void) => void {
   const isPro = useProStore((s) => s.isPro);
@@ -428,7 +438,7 @@ export function useProGate(): (action: () => void) => void {
 
 ```typescript
 import Constants from 'expo-constants';
-import * as logger from 'src/lib/logger';
+import * as logger from '@/lib/logger';
 
 interface VersionCheck {
   forceUpdate: boolean;
@@ -463,7 +473,7 @@ export async function checkForUpdate(): Promise<VersionCheck | null> {
 ```typescript
 import { useEffect, useState } from 'react';
 import * as Updates from 'expo-updates';
-import * as logger from 'src/lib/logger';
+import * as logger from '@/lib/logger';
 
 interface OtaUpdateState {
   isUpdateAvailable: boolean;
@@ -507,7 +517,7 @@ export function useOtaUpdate(): OtaUpdateState {
 
 ```typescript
 import { useEffect, useState } from 'react';
-import { checkForUpdate, getCurrentVersion } from 'src/lib/version';
+import { checkForUpdate, getCurrentVersion } from '@/lib/version';
 
 interface ForceUpdateState {
   mustUpdate: boolean;

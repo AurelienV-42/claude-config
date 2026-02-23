@@ -69,8 +69,8 @@ src/
 
 ```typescript
 // Good
-import { Button } from 'src/components/ui/button';
-import { useNetwork } from 'src/hooks/use-network';
+import { Button } from '@/components/ui/button';
+import { useNetwork } from '@/hooks/use-network';
 
 // Bad
 import { Button } from '../components/ui/button';
@@ -98,8 +98,8 @@ export const useProStore = create<ProStore>((set) => ({
 ### TanStack Query for server state (if Supabase)
 ```typescript
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { getWorkouts, createWorkout } from 'src/services/workout-service';
-import { Workout, CreateWorkoutInput } from 'src/types/workout';
+import { getWorkouts, createWorkout } from '@/services/workout-service';
+import { Workout, CreateWorkoutInput } from '@/types/workout';
 
 export function useWorkouts() {
   return useQuery<Workout[]>({
@@ -131,15 +131,15 @@ All static styling via NativeWind `className`. No `StyleSheet.create()` for stat
 </View>
 ```
 
-### Always use `clsx` for conditional classNames
+### Always use `cn` for conditional classNames
 Never use template literals or string concatenation for className merging.
 
 ```typescript
-import { clsx } from 'clsx';
+import { cn } from '@/lib/cn';
 
-<View className={clsx('flex-1 p-4', isActive && 'bg-primary', variant === 'large' && 'p-8')} />
+<View className={cn('flex-1 p-4', isActive && 'bg-primary', variant === 'large' && 'p-8')} />
 
-// Bad — never do this:
+// Bad - never do this:
 <View className={`flex-1 p-4 ${isActive ? 'bg-primary' : ''}`} />
 ```
 
@@ -253,7 +253,7 @@ Use `StyleSheet` for animated styles. Scale to 0.95 on press via `withSpring`.
 ```typescript
 import { Pressable, Text, StyleSheet } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
-import { clsx } from 'clsx';
+import { cn } from '@/lib/cn';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
@@ -273,7 +273,7 @@ export function Button({ label, onPress, variant = 'primary', disabled = false, 
 
   return (
     <AnimatedPressable
-      className={clsx(
+      className={cn(
         'items-center justify-center rounded-xl h-12 px-6',
         variant === 'primary' && 'bg-primary',
         variant === 'secondary' && 'border border-primary bg-transparent',
@@ -289,7 +289,7 @@ export function Button({ label, onPress, variant = 'primary', disabled = false, 
       {isLoading ? (
         <CircularLoader size={20} />
       ) : (
-        <Text className={clsx(
+        <Text className={cn(
           'font-semibold text-base',
           variant === 'primary' && 'text-white',
           variant === 'secondary' && 'text-primary',
@@ -306,7 +306,7 @@ Always include platform-specific fixes for vertical centering.
 
 ```typescript
 import { Platform, StyleSheet, TextInput } from 'react-native';
-import { clsx } from 'clsx';
+import { cn } from '@/lib/cn';
 import { forwardRef } from 'react';
 
 const platformFix = StyleSheet.create({
@@ -320,7 +320,7 @@ export const Input = forwardRef<TextInput, InputProps>(
   ({ hasError, className, style, ...rest }, ref) => (
     <TextInput
       ref={ref}
-      className={clsx('bg-surface rounded-xl p-3 text-base text-text border-2 border-border', hasError && 'border-error', className)}
+      className={cn('bg-surface rounded-xl p-3 text-base text-text border-2 border-border', hasError && 'border-error', className)}
       style={[platformFix.input, style]}
       {...rest}
     />
@@ -387,9 +387,9 @@ export function BottomSheet({ visible, onClose, children }: BottomSheetProps): R
 ## Error Handling
 
 ```typescript
-import { showToast } from 'src/lib/toast';
-import { mapError } from 'src/lib/error-mapper';
-import { captureException } from 'src/lib/sentry';
+import { showToast } from '@/lib/toast';
+import { mapError } from '@/lib/error-mapper';
+import { captureException } from '@/lib/sentry';
 import { useTranslation } from 'react-i18next';
 
 const { t } = useTranslation();
@@ -406,19 +406,20 @@ try {
 ## Testing Pattern
 
 ```typescript
-import { render, fireEvent, waitFor } from '@testing-library/react-native';
-import { Button } from 'src/components/ui/button';
+import { render, fireEvent } from '@testing-library/react-native';
+import { describe, it, expect, vi } from 'vitest';
+import { Button } from '@/components/ui/button';
 
 describe('Button', () => {
   it('calls onPress when pressed', () => {
-    const onPress = jest.fn();
+    const onPress = vi.fn();
     const { getByText } = render(<Button label="Test" onPress={onPress} />);
     fireEvent.press(getByText('Test'));
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 
   it('does not call onPress when disabled', () => {
-    const onPress = jest.fn();
+    const onPress = vi.fn();
     const { getByText } = render(<Button label="Test" onPress={onPress} disabled />);
     fireEvent.press(getByText('Test'));
     expect(onPress).not.toHaveBeenCalled();
