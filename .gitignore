@@ -29,3 +29,5 @@ backups/
 plugins/
 chrome/
 agent-memory/
+
+.credentials.json
