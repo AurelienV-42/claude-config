@@ -68,12 +68,12 @@ Check against `docs/DESIGN.md` (if exists) and `tailwind.config.js`:
 
 ## Severity Levels
 
-| Level | Meaning | Action |
-|-------|---------|--------|
-| CRITICAL | Security vulnerability or crash risk | Must fix before shipping |
-| HIGH | Performance issue or a11y violation | Fix before App Store review |
-| MEDIUM | Design inconsistency or minor issue | Fix when convenient |
-| LOW | Suggestion or best practice | Nice to have |
+| Level    | Meaning                              | Action                      |
+| -------- | ------------------------------------ | --------------------------- |
+| CRITICAL | Security vulnerability or crash risk | Must fix before shipping    |
+| HIGH     | Performance issue or a11y violation  | Fix before App Store review |
+| MEDIUM   | Design inconsistency or minor issue  | Fix when convenient         |
+| LOW      | Suggestion or best practice          | Nice to have                |
 
 ## Output Format
 
@@ -107,6 +107,7 @@ Hardcoded color `#333` instead of design token `text-text`.
 ```
 
 ## Rules
+
 - Read `docs/DESIGN.md` and `tailwind.config.js` before reviewing design consistency
 - Always check the FULL file, not just the first few lines
 - Group findings by file when listing medium/low issues

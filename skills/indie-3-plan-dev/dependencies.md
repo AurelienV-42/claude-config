@@ -4,14 +4,19 @@ Install conditionally based on user answers.
 
 **Important**: Always use the latest Expo SDK. Before scaffolding, run `npm view expo version` to confirm. After all deps are installed, run `npx expo install --fix` to align versions.
 
+**Before installing, fetch docs via Context7 for each major library to verify package names and install commands are still current.** Package names and install methods can change between major versions.
+
 ## Core (always install)
 
 ```bash
 # Navigation
 npx expo install expo-router expo-linking expo-constants expo-status-bar react-native-screens react-native-safe-area-context
 
-# Styling
+# Styling — choose one:
+# If NativeWind:
 npm install nativewind tailwindcss@^3.4 postcss autoprefixer
+# If UniWind:
+# npm install uniwind tailwindcss
 npx expo install react-native-reanimated react-native-worklets
 
 # UI essentials
@@ -34,6 +39,8 @@ npm install zustand
 ```
 
 ## Backend: Supabase (if backend=supabase)
+
+> Fetch `@supabase/supabase-js` docs via Context7 for current install command.
 
 ```bash
 npm install @supabase/supabase-js @tanstack/react-query
@@ -60,6 +67,8 @@ npx expo install expo-auth-session expo-crypto expo-web-browser
 ```
 
 ## Payments (if monetization != free)
+
+> Fetch `react-native-purchases` docs via Context7 for current install command.
 
 ```bash
 npm install react-native-purchases
@@ -101,6 +110,8 @@ npx expo install expo-updates
 ```
 
 ## Error Tracking (if sentry)
+
+> Fetch `@sentry/react-native` docs via Context7 for current install command and required peer deps.
 
 ```bash
 npx expo install @sentry/react-native

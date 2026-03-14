@@ -16,6 +16,7 @@ Also reads `docs/DESIGN.md` if it exists.
 ## Reference Files
 
 This skill uses supporting files in this directory:
+
 - `dependencies.md` — Conditional dependency list
 - `config-files.md` — All config file templates
 - `lib-files.md` — All `src/lib/*.ts` exact code
@@ -30,18 +31,21 @@ This skill uses supporting files in this directory:
 2. Read all reference files in this skill directory
 3. Ask technical questions in batches
 4. Enter plan mode — present the full scaffold plan
-5. After approval, scaffold everything
-6. Generate `.ralph/` for autonomous development
-7. Run final checks
+5. After approval, **fetch current API docs via Context7** for each library in the scaffold
+6. Scaffold everything — use Context7 docs as primary source, fallback code in reference files as secondary
+7. Generate `.ralph/` for autonomous development
+8. Run final checks
 
 ## Question Batches
 
 ### Batch 1: Backend & Auth
+
 - **Backend**: Supabase (default) / local-only (SQLite) / none?
 - **Auth methods**: Email/pwd, Apple, Google, magic link, none? (propose based on BUSINESS.md)
 - **Database**: Supabase Postgres (default) / SQLite / none?
 
 ### Batch 2: Services
+
 - **Error tracking**: Sentry (default) / none?
   - If Sentry: organization slug? project slug? (or leave as `{{SENTRY_ORG}}` / `{{SENTRY_PROJECT}}` placeholders)
 - **Payments**: RevenueCat (if monetization in BUSINESS.md) / none?
@@ -50,6 +54,8 @@ This skill uses supporting files in this directory:
 - **Push notifications**: yes / no? (detect from BUSINESS.md)
 
 ### Batch 3: Preferences
+
+- **Styling**: NativeWind (default, Tailwind 3) / UniWind (Tailwind 4, build-time, faster)?
 - **i18n**: FR+EN (default) / EN only / custom?
 - **Image handling**: Camera+gallery / gallery only / none?
   - If image: generate app-specific permission strings from BUSINESS.md context
@@ -58,6 +64,7 @@ This skill uses supporting files in this directory:
 - **Navigation**: Stack-only / Tabs? (detect from BUSINESS.md)
 
 ### Batch 4: DevOps
+
 - **EAS Build channels**: yes (default)?
 - **Bundle ID / slug**: suggest from app name
 - **Expo owner username**?
@@ -96,13 +103,17 @@ npx expo install --fix
 **Always use the latest Expo SDK.** Never pin to a specific version.
 
 ### 2. Install Dependencies
+
 Install from `dependencies.md` based on user's answers. Then:
+
 ```bash
 npx expo install --fix  # Align all versions with SDK
 ```
 
 ### 3. Create Config Files
+
 From `config-files.md`, parameterized with:
+
 - App name, slug, bundle ID from answers
 - Colors from DESIGN.md tokens
 - Navigation structure from BUSINESS.md
@@ -110,6 +121,7 @@ From `config-files.md`, parameterized with:
 - If Sentry: use `getSentryExpoConfig` in metro.config.js
 
 ### 4. Create Placeholder Assets
+
 Generate minimal PNG images to prevent launch warnings:
 
 ```bash
@@ -123,10 +135,13 @@ for name, size in [('icon', 1024), ('splash-icon', 200), ('adaptive-icon', 200),
 ```
 
 ### 5. Create Theme
+
 `src/theme/tokens.ts` from DESIGN.md color tokens.
 
 ### 6. Create Lib Files
+
 From `lib-files.md`, conditional on answers:
+
 - Always: haptics.ts, toast.ts (sonner-native), logger.ts, env.ts, error-mapper.ts, config.ts
 - If Supabase: supabase.ts, query-client.ts
 - If Sentry: sentry.ts
@@ -135,11 +150,14 @@ From `lib-files.md`, conditional on answers:
 - If notifications: notifications.ts (with all 5 handler fields)
 
 ### 7. Create Hooks
+
 - `src/hooks/use-ota-update.ts` (if expo-updates)
 - `src/hooks/use-force-update.ts` (if force update)
 
 ### 8. Create Screens
+
 From BUSINESS.md screen map + DESIGN.md mockups:
+
 - `src/app/_layout.tsx` — Root layout (with Sentry.wrap if Sentry, Toaster from sonner-native)
 - `src/app/(auth)/` — Auth screens (if auth)
 - `src/app/(tabs)/` — Tab screens (if tabs)
@@ -149,19 +167,24 @@ From BUSINESS.md screen map + DESIGN.md mockups:
 - Screens with inputs: wrap in KeyboardAvoidingView
 
 ### 9. Create Data Layer
+
 From BUSINESS.md data model:
+
 - `src/types/` — TypeScript interfaces for each entity
 - `src/services/` — Service stubs (Supabase queries or SQLite)
 - `src/hooks/` — TanStack Query hooks per entity (if Supabase)
 - `src/stores/` — Zustand stores for local state
 
 ### 10. Create i18n
+
 - `src/locales/en.json` — All UI string keys (include paywall legal keys if payments)
 - `src/locales/fr.json` — French translations
 - Include connectivity keys if backend
 
 ### 11. Create UI Components
+
 From patterns.md component templates:
+
 - `src/components/ui/button.tsx` — Press animation + loading + CircularLoader
 - `src/components/ui/card.tsx`
 - `src/components/ui/text-input.tsx` — Android platform fixes (textAlignVertical, includeFontPadding)
@@ -172,12 +195,14 @@ From patterns.md component templates:
 - `src/components/ui/animated-header-scrollview.tsx` — iOS-style collapsing header
 - `src/components/ui/connectivity-banners.tsx` — Only if backend (NetInfo + health check)
 
-All animated components and TrueSheet internals use `StyleSheet.create()`, not NativeWind.
+All animated components and TrueSheet internals use `StyleSheet.create()`, not NativeWind/UniWind.
 Always use `cn()` from `src/lib/cn` for conditional classNames.
 Always add `hitSlop` to icon-only and small text touchables.
 
 ### 12. Generate Legal Docs
+
 From BUSINESS.md context, generate:
+
 - `docs/legal/en/privacy-policy.md`
 - `docs/legal/en/terms.md`
 - `docs/legal/fr/privacy-policy.md`
@@ -188,9 +213,11 @@ For local-only apps: "No data collected, everything stays on device."
 Always mention Sentry (crash data) and RevenueCat (purchase data) if enabled.
 
 ### 13. Generate .env.example
+
 From enabled services, create `.env.example` with all required env vars as empty placeholders.
 
 ### 14. Git Hooks
+
 ```bash
 npx husky init
 # pre-commit: lint-staged
@@ -198,7 +225,9 @@ npx husky init
 ```
 
 ### 15. Generate CLAUDE.md
+
 Project-specific CLAUDE.md with:
+
 - Stack description
 - File structure
 - Available scripts
@@ -222,11 +251,13 @@ cp ~/.ralph/templates/ralphrc.template .ralphrc
 Then **customize** each file with project-specific content:
 
 **`.ralphrc`**: Update with project values:
+
 - `PROJECT_NAME` = app name from BUSINESS.md
 - `PROJECT_TYPE` = "typescript"
 - `ALLOWED_TOOLS` = adapt for Expo (add `Bash(npx expo *)`, `Bash(npx expo-doctor *)`)
 
 **`.ralph/PROMPT.md`**: Replace template content with:
+
 - Context section from BUSINESS.md (what the app does, target audience, core features)
 - Tech stack from scaffold answers (Expo SDK, DB choice, state management, etc.)
 - **Coding rules from user's global CLAUDE.md**: DRY, KISS, YAGNI, no `any`, absolute imports, max 30 lines/function, kebab-case files, conventional commits
@@ -234,6 +265,7 @@ Then **customize** each file with project-specific content:
 - Keep the Ralph status reporting block from the template (CRITICAL for Ralph loop)
 
 **`.ralph/AGENT.md`**: Replace template commands with actual project commands:
+
 - `npm install` — Install dependencies
 - `npm run check` — Run lint + typecheck + test (MUST pass)
 - `npm start` — Start Expo dev server
@@ -242,6 +274,7 @@ Then **customize** each file with project-specific content:
 - Keep the Feature Development Quality Standards section from the template
 
 **`.ralph/fix_plan.md`**: Generate from BUSINESS.md P0/P1/P2 features:
+
 - **High Priority**: Core data layer (services, types), main screens with real data, core user flows
 - **Medium Priority**: Payments/paywall (with legal requirements), onboarding, settings, notifications, history
 - **Low Priority**: Animations polish, accessibility, performance optimization
@@ -254,6 +287,7 @@ Then **customize** each file with project-specific content:
 ## Final Checks
 
 ### 17. Verify
+
 ```bash
 npx expo-doctor@latest
 npm run check  # lint + typecheck + test
@@ -262,25 +296,28 @@ npm run check  # lint + typecheck + test
 Fix any issues found.
 
 ### 18. Initial Commit
+
 ```bash
 git add -A
 git commit -m "feat: initial project scaffold"
 ```
 
 ## Rules
+
 - Read ALL reference files before asking questions
 - Propose defaults aggressively — minimize questions
 - **Always use latest Expo SDK** — run `npm view expo version` before scaffold
 - **Never use create-expo-stack or create-expo-app** — create package.json manually
-- Every file must follow patterns.md conventions
-- Config files must match config-files.md templates
-- Lib files must match lib-files.md code
-- Screen stubs must include NativeWind classes from DESIGN.md
+- **Context7 first**: For every library used, fetch current docs via Context7 before generating code. Reference files contain specs (what to build) + fallback code (may be outdated). If Context7 shows the API changed, adapt. If unchanged, use fallback as-is.
+- Every file must follow patterns.md specs
+- Config files must match config-files.md specs
+- Lib files must match lib-files.md specs
+- Screen stubs must include Tailwind classes (NativeWind or UniWind) from DESIGN.md
 - Every screen wrapped in SafeAreaView (from react-native-safe-area-context)
 - Screens with inputs: KeyboardAvoidingView
 - Use TrueSheet for overlays < 70% screen. Modal only for full-page flows
 - Use `cn()` from `src/lib/cn` for all conditional classNames (never template literals)
-- Use `StyleSheet` for Reanimated animations and TrueSheet (not NativeWind)
+- Use `StyleSheet` for Reanimated animations and TrueSheet (not NativeWind/UniWind)
 - Use `sonner-native` for toasts (not react-native-toast-message)
 - Add `hitSlop` to all icon-only and small text touchables
 - Always create `src/lib/cn.ts` (clsx wrapper for className concatenation)

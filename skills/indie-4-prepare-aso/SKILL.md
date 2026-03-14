@@ -5,6 +5,7 @@
 ## Input
 
 No argument needed. Reads from the current project:
+
 - `docs/BUSINESS.md` (required)
 - `docs/DESIGN.md` (optional)
 - `CLAUDE.md` (optional)
@@ -26,6 +27,7 @@ No argument needed. Reads from the current project:
 ## Question Batches
 
 ### Batch 1: ASO Strategy
+
 - **Primary market**: Which country/region to optimize for first? (France, US, global?)
 - **Tone of voice**: Professional, casual, exciting, trustworthy, playful?
 - **Key differentiator**: What's the #1 thing to highlight vs competitors?
@@ -41,6 +43,7 @@ Write `docs/ASO.md` with this exact structure:
 ## Competitor Analysis
 
 ### [Competitor 1]
+
 - **Title**: Their App Store title
 - **Subtitle**: Their subtitle
 - **Rating**: X.X (N ratings)
@@ -49,30 +52,38 @@ Write `docs/ASO.md` with this exact structure:
 - **Weaknesses**: Gaps we can exploit
 
 ### [Competitor 2]
+
 (repeat for 3-5 competitors)
 
 ## App Store Listing (English)
 
 ### Title (30 chars max)
+
 `[Title]` (X chars)
 
 ### Subtitle (30 chars max)
+
 `[Subtitle]` (X chars)
 
 ### Keywords (100 chars, comma-separated)
+
 `keyword1,keyword2,keyword3,...` (X chars)
 
 ### Category
+
 Primary: [Category]
 Secondary: [Category]
 
 ### Promotional Text (170 chars)
+
 > [Text] (X chars)
 
-*Update this for seasonal events, new features, promotions.*
+_Update this for seasonal events, new features, promotions._
 
 ### Description (4000 chars max)
+
 [Full formatted description with:
+
 - Opening hook (first 3 lines visible before "more")
 - Feature bullets with emojis
 - Social proof section
@@ -84,18 +95,23 @@ Secondary: [Category]
 ## App Store Listing (French)
 
 ### Title (30 chars max)
+
 `[Title]` (X chars)
 
 ### Subtitle (30 chars max)
+
 `[Subtitle]` (X chars)
 
 ### Keywords (100 chars, comma-separated)
+
 `keyword1,keyword2,keyword3,...` (X chars)
 
 ### Promotional Text (170 chars)
+
 > [Text] (X chars)
 
 ### Description (4000 chars max)
+
 [Full French description, culturally adapted — not a direct translation]
 
 (X chars)
@@ -103,50 +119,59 @@ Secondary: [Category]
 ## Keyword Strategy
 
 ### Primary Keywords (high volume, medium competition)
+
 | Keyword | Est. Volume | Competition | In Title/Subtitle? |
-|---------|-------------|-------------|---------------------|
-| ...     | ...         | ...         | ...                 |
+| ------- | ----------- | ----------- | ------------------ |
+| ...     | ...         | ...         | ...                |
 
 ### Secondary Keywords (medium volume, low competition)
+
 | Keyword | Est. Volume | Competition | Rationale |
-|---------|-------------|-------------|-----------|
+| ------- | ----------- | ----------- | --------- |
 | ...     | ...         | ...         | ...       |
 
 ### Long-tail Keywords
+
 - [keyword phrase]: why it's valuable
 - ...
 
 ### Keyword Tier Matrix
-| Keyword | Tier | Placement | Volume | Competition |
-|---------|------|-----------|--------|-------------|
-| ...     | T1   | Title     | High   | ...         |
-| ...     | T2   | Subtitle  | Med    | ...         |
-| ...     | T3   | Keyword field | Med | ...        |
 
-*T1 = Title (highest weight), T2 = Subtitle, T3 = Keyword field only.*
-*Never duplicate T1/T2 words in T3 — Apple ignores duplicates.*
+| Keyword | Tier | Placement     | Volume | Competition |
+| ------- | ---- | ------------- | ------ | ----------- |
+| ...     | T1   | Title         | High   | ...         |
+| ...     | T2   | Subtitle      | Med    | ...         |
+| ...     | T3   | Keyword field | Med    | ...         |
+
+_T1 = Title (highest weight), T2 = Subtitle, T3 = Keyword field only._
+_Never duplicate T1/T2 words in T3 — Apple ignores duplicates._
 
 ### Keywords to Avoid
-- [keyword]: reason (too competitive / irrelevant / wrong audience)
+
+- [keyword]: reason "too competitive / irrelevant / wrong audience"
 - ...
 
 ## Screenshot Strategy
 
 ### The First Three Rule
+
 The first 3 screenshots are visible without scrolling — they must tell a complete story:
+
 1. **Hero shot**: Primary value prop — what the app IS
 2. **Core action**: The main thing users DO every session
 3. **Differentiator**: What makes this app UNIQUE vs competitors
 
 ### Full Screenshot Order (10 max)
-| Position | Screen | Caption | Purpose |
-|----------|--------|---------|---------|
-| 1 | [Hero] | "[Caption]" | Value prop |
-| 2 | [Core action] | "[Caption]" | Daily use |
-| 3 | [Differentiator] | "[Caption]" | Unique feature |
-| 4-10 | ... | ... | Supporting features |
+
+| Position | Screen           | Caption     | Purpose             |
+| -------- | ---------------- | ----------- | ------------------- |
+| 1        | [Hero]           | "[Caption]" | Value prop          |
+| 2        | [Core action]    | "[Caption]" | Daily use           |
+| 3        | [Differentiator] | "[Caption]" | Unique feature      |
+| 4-10     | ...              | ...         | Supporting features |
 
 ### Caption Text (EN)
+
 1. "[Caption 1]" — benefit-focused, not feature-focused
 2. "[Caption 2]"
 3. "[Caption 3]"
@@ -154,6 +179,7 @@ The first 3 screenshots are visible without scrolling — they must tell a compl
 5. "[Caption 5]"
 
 ### Caption Text (FR)
+
 1. "[Caption 1]"
 2. "[Caption 2]"
 3. "[Caption 3]"
@@ -163,6 +189,7 @@ The first 3 screenshots are visible without scrolling — they must tell a compl
 ## iOS Cross-Localization Strategy
 
 Add secondary locales in App Store Connect to expand keyword capacity:
+
 - Each locale gets its own 100-char keyword field
 - Add locales where your audience exists even if you don't translate the full app
 - Example: add Spanish (Mexico) + Portuguese (Brazil) + German for extra keyword slots
@@ -173,31 +200,37 @@ Recommended secondary locales: [propose based on target market]
 ## Localization Notes
 
 ### Cultural Adaptations
+
 - **France**: [specific notes on tone, keyword preferences, cultural references]
 - **US**: [specific notes]
 
 ### Key Differences by Language
+
 - Keywords that work in EN but not FR (and vice versa)
 - Features to emphasize differently per market
 
 ## 30-Day ASO Kickstart Plan
 
 ### Week 1: Foundation
+
 - [ ] Finalize title, subtitle, keywords for primary market
 - [ ] Write and polish descriptions (EN + FR)
 - [ ] Design first 5 screenshots with captions
 
 ### Week 2: Expand
+
 - [ ] Add secondary locale keywords
 - [ ] Create remaining screenshots (6-10)
 - [ ] Set up ASO tracking (AppFollow, AppTweak, or manual spreadsheet)
 
 ### Week 3: Soft Launch
+
 - [ ] Submit to App Store
 - [ ] Monitor initial keyword rankings
 - [ ] Collect first reviews (prompt via in-app review API)
 
 ### Week 4: Optimize
+
 - [ ] Analyze keyword ranking data
 - [ ] A/B test screenshot order (if using App Store Connect experiments)
 - [ ] Adjust keywords based on actual search volume data
@@ -205,13 +238,14 @@ Recommended secondary locales: [propose based on target market]
 
 ## Measurement Cadence
 
-| Frequency | Action |
-|-----------|--------|
-| Weekly | Check keyword rankings, download trends |
-| Monthly | Review conversion rate, update promotional text |
+| Frequency | Action                                                     |
+| --------- | ---------------------------------------------------------- |
+| Weekly    | Check keyword rankings, download trends                    |
+| Monthly   | Review conversion rate, update promotional text            |
 | Quarterly | Full ASO audit: keywords, screenshots, description refresh |
 
 ## A/B Testing Recommendations
+
 - **App Store Connect Product Page Optimization**: Test up to 3 treatments
 - Test one variable at a time: screenshots OR description OR icon
 - Run tests for minimum 7 days, ideally 14
@@ -219,6 +253,7 @@ Recommended secondary locales: [propose based on target market]
 ```
 
 ## Rules
+
 - Always include character counts next to titles/subtitles/keywords to verify limits
 - Keywords must NOT duplicate words already in title or subtitle (Apple ignores duplicates)
 - French content must be culturally adapted, not literal translation

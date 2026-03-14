@@ -2,6 +2,8 @@
 
 Architecture, naming, state management, and conventions for Expo RN projects.
 
+**Before generating component code, fetch the relevant library's current API via Context7.** Use specs as requirements, fallback code if API unchanged.
+
 ## Coding Principles
 
 These must be injected into `.ralph/PROMPT.md` during scaffold:
@@ -53,15 +55,15 @@ src/
 
 ## Naming Conventions
 
-| Type | Convention | Example |
-|------|-----------|---------|
-| Files | kebab-case | `auth-service.ts` |
-| Components | PascalCase file, PascalCase export | `button.tsx` -> `Button` |
-| Hooks | camelCase, `use` prefix | `use-network.ts` -> `useNetwork` |
-| Stores | camelCase, `Store` suffix | `pro-store.ts` -> `useProStore` |
-| Services | camelCase functions | `auth-service.ts` -> `signIn()` |
-| Types | PascalCase | `types/workout.ts` -> `Workout` |
-| Constants | SCREAMING_SNAKE | `MAX_RETRIES` |
+| Type       | Convention                         | Example                          |
+| ---------- | ---------------------------------- | -------------------------------- |
+| Files      | kebab-case                         | `auth-service.ts`                |
+| Components | PascalCase file, PascalCase export | `button.tsx` -> `Button`         |
+| Hooks      | camelCase, `use` prefix            | `use-network.ts` -> `useNetwork` |
+| Stores     | camelCase, `Store` suffix          | `pro-store.ts` -> `useProStore`  |
+| Services   | camelCase functions                | `auth-service.ts` -> `signIn()`  |
+| Types      | PascalCase                         | `types/workout.ts` -> `Workout`  |
+| Constants  | SCREAMING_SNAKE                    | `MAX_RETRIES`                    |
 
 ## Import Rules
 
@@ -69,11 +71,11 @@ src/
 
 ```typescript
 // Good
-import { Button } from '@/components/ui/button';
-import { useNetwork } from '@/hooks/use-network';
+import { Button } from "@/components/ui/button";
+import { useNetwork } from "@/hooks/use-network";
 
 // Bad
-import { Button } from '../components/ui/button';
+import { Button } from "../components/ui/button";
 ```
 
 **No barrel files.** Import from source directly.
@@ -81,8 +83,15 @@ import { Button } from '../components/ui/button';
 ## State Management
 
 ### Zustand for local/client state
+
+**Library**: `zustand`
+
+> Fetch `zustand` docs via Context7 before generating.
+
+**Fallback** (verify API):
+
 ```typescript
-import { create } from 'zustand';
+import { create } from "zustand";
 
 interface ProStore {
   isPro: boolean;
@@ -96,14 +105,21 @@ export const useProStore = create<ProStore>((set) => ({
 ```
 
 ### TanStack Query for server state (if Supabase)
+
+**Library**: `@tanstack/react-query`
+
+> Fetch `@tanstack/react-query` docs via Context7 before generating.
+
+**Fallback** (verify API):
+
 ```typescript
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { getWorkouts, createWorkout } from '@/services/workout-service';
-import { Workout, CreateWorkoutInput } from '@/types/workout';
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { getWorkouts, createWorkout } from "@/services/workout-service";
+import { Workout, CreateWorkoutInput } from "@/types/workout";
 
 export function useWorkouts() {
   return useQuery<Workout[]>({
-    queryKey: ['workouts'],
+    queryKey: ["workouts"],
     queryFn: getWorkouts,
   });
 }
@@ -113,7 +129,7 @@ export function useCreateWorkout() {
   return useMutation({
     mutationFn: (input: CreateWorkoutInput) => createWorkout(input),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['workouts'] });
+      queryClient.invalidateQueries({ queryKey: ["workouts"] });
     },
   });
 }
@@ -121,17 +137,18 @@ export function useCreateWorkout() {
 
 ## Styling Rules
 
-### NativeWind for static styles
-All static styling via NativeWind `className`. No `StyleSheet.create()` for static styles.
+### NativeWind / UniWind for static styles
+
+All static styling via `className` (works identically for both NativeWind and UniWind). No `StyleSheet.create()` for static styles.
 
 ```typescript
-// Good
 <View className="flex-1 bg-background px-4 pt-6">
   <Text className="text-2xl font-bold text-text">Title</Text>
 </View>
 ```
 
 ### Always use `cn` for conditional classNames
+
 Never use template literals or string concatenation for className merging.
 
 ```typescript
@@ -144,93 +161,53 @@ import { cn } from '@/lib/cn';
 ```
 
 ### StyleSheet REQUIRED for animations and TrueSheet
-NativeWind `className` does NOT work with:
+
+NativeWind/UniWind `className` does NOT work with:
+
 - Reanimated `Animated.View` / `useAnimatedStyle`
 - `@lodev09/react-native-true-sheet` and its children
 - Any component mixing animated + static styles
 
 Always use `StyleSheet.create()` for these cases.
 
-```typescript
-import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
-import { StyleSheet } from 'react-native';
-
-const styles = StyleSheet.create({
-  container: { flex: 1, padding: 16 },
-});
-
-const animatedStyle = useAnimatedStyle(() => ({
-  transform: [{ scale: scale.value }],
-}));
-
-<Animated.View style={[styles.container, animatedStyle]}>
-  {content}
-</Animated.View>
-```
-
 ### Never use `leading-*` on TextInput
-NativeWind lineHeight classes break TextInput vertical centering. Use StyleSheet if lineHeight is needed on TextInput.
+
+NativeWind/UniWind lineHeight classes break TextInput vertical centering. Use StyleSheet if lineHeight is needed on TextInput.
 
 ## Navigation Patterns
 
 ### Bottom sheet vs Modal vs Stack screen
 
-| Pattern | Use for | Example |
-|---------|---------|---------|
-| **Bottom sheet** (TrueSheet) | Pickers, confirmations, quick forms, filters (< 70% screen height) | Exercise picker, rest time selector, delete confirmation |
-| **Modal** (expo-router `presentation: "modal"`) | Full-page flows needing own navigation context | Paywall, onboarding |
-| **Stack screen** (default) | Regular pages pushed onto navigation stack | Settings, history, detail views |
+| Pattern                                         | Use for                                                     | Example                                                  |
+| ----------------------------------------------- | ----------------------------------------------------------- | -------------------------------------------------------- |
+| **Bottom sheet** (TrueSheet)                    | Pickers, confirmations, quick forms, filters (< 70% screen) | Exercise picker, rest time selector, delete confirmation |
+| **Modal** (expo-router `presentation: "modal"`) | Full-page flows needing own navigation context              | Paywall, onboarding                                      |
+| **Stack screen** (default)                      | Regular pages pushed onto navigation stack                  | Settings, history, detail views                          |
 
 **Rule of thumb**: If content is < 70% of screen height, use a bottom sheet. If full-page flow, use a modal.
 
 ### Modal screens
+
 - **X button** (top-right) to close — use `CloseButton` component
 - **Swipe-to-dismiss DISABLED** — `gestureEnabled: false`
 
-```typescript
-<Stack.Screen
-  name="(modals)"
-  options={{ presentation: 'modal', headerShown: false, gestureEnabled: false }}
-/>
-```
-
 ### Stack screens
+
 - **ChevronLeft button** (top-left) to go back — use `BackButton` component
 - **Swipe-to-go-back ENABLED** — default behavior
 
 ### SafeAreaView is MANDATORY
+
 Every screen and modal must wrap content in `SafeAreaView` from `react-native-safe-area-context` (NOT from `react-native`).
 
-```typescript
-import { SafeAreaView } from 'react-native-safe-area-context';
-
-export default function SettingsScreen(): React.ReactElement {
-  return (
-    <SafeAreaView className="flex-1 bg-background">
-      {/* screen content */}
-    </SafeAreaView>
-  );
-}
-```
-
 ### KeyboardAvoidingView for inputs
+
 Any screen or bottom sheet with `TextInput` must wrap content in `KeyboardAvoidingView`.
-
-```typescript
-import { KeyboardAvoidingView, Platform } from 'react-native';
-
-<KeyboardAvoidingView
-  className="flex-1"
-  behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-  keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
->
-  {/* form content */}
-</KeyboardAvoidingView>
-```
 
 ## Component Patterns
 
 ### Always add hitSlop to small touchables
+
 Apple HIG: minimum 44x44pt tap targets. Small buttons need `hitSlop`.
 
 ```typescript
@@ -243,12 +220,23 @@ Apple HIG: minimum 44x44pt tap targets. Small buttons need `hitSlop`.
 <Pressable onPress={onPress} hitSlop={4}>
   <Text>Restore Purchases</Text>
 </Pressable>
-
-// Full-width buttons: not needed
 ```
 
 ### Button with press animation
-Use `StyleSheet` for animated styles. Scale to 0.95 on press via `withSpring`.
+
+**Library**: `react-native-reanimated`
+**Purpose**: Pressable button with scale animation, loading state, variants
+**Spec**:
+
+- `AnimatedPressable` via `Animated.createAnimatedComponent(Pressable)`
+- Scale to 0.95 on pressIn, back to 1 on pressOut (withSpring)
+- Variants: primary, secondary, ghost
+- Loading state shows `CircularLoader`
+- Props: `label`, `onPress`, `variant?`, `disabled?`, `isLoading?`
+
+> Fetch `react-native-reanimated` docs via Context7 before generating.
+
+**Fallback** (verify API):
 
 ```typescript
 import { Pressable, Text, StyleSheet } from 'react-native';
@@ -265,7 +253,13 @@ interface ButtonProps {
   isLoading?: boolean;
 }
 
-export function Button({ label, onPress, variant = 'primary', disabled = false, isLoading = false }: ButtonProps): React.ReactElement {
+export function Button({
+  label,
+  onPress,
+  variant = 'primary',
+  disabled = false,
+  isLoading = false,
+}: ButtonProps): React.ReactElement {
   const scale = useSharedValue(1);
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ scale: withSpring(scale.value) }],
@@ -282,19 +276,27 @@ export function Button({ label, onPress, variant = 'primary', disabled = false, 
       )}
       style={animatedStyle}
       onPress={onPress}
-      onPressIn={() => { scale.value = 0.95; }}
-      onPressOut={() => { scale.value = 1; }}
+      onPressIn={() => {
+        scale.value = 0.95;
+      }}
+      onPressOut={() => {
+        scale.value = 1;
+      }}
       disabled={disabled || isLoading}
     >
       {isLoading ? (
         <CircularLoader size={20} />
       ) : (
-        <Text className={cn(
-          'font-semibold text-base',
-          variant === 'primary' && 'text-white',
-          variant === 'secondary' && 'text-primary',
-          variant === 'ghost' && 'text-primary',
-        )}>{label}</Text>
+        <Text
+          className={cn(
+            'font-semibold text-base',
+            variant === 'primary' && 'text-white',
+            variant === 'secondary' && 'text-primary',
+            variant === 'ghost' && 'text-primary',
+          )}
+        >
+          {label}
+        </Text>
       )}
     </AnimatedPressable>
   );
@@ -302,7 +304,15 @@ export function Button({ label, onPress, variant = 'primary', disabled = false, 
 ```
 
 ### TextInput with Android fixes
-Always include platform-specific fixes for vertical centering.
+
+**Purpose**: TextInput with platform-specific vertical centering fixes
+**Spec**:
+
+- Android: `textAlignVertical: 'center'`, `includeFontPadding: false` via StyleSheet
+- forwardRef for focus management
+- Error state via `hasError` prop + border color change
+
+**Fallback** (verify API):
 
 ```typescript
 import { Platform, StyleSheet, TextInput } from 'react-native';
@@ -320,7 +330,11 @@ export const Input = forwardRef<TextInput, InputProps>(
   ({ hasError, className, style, ...rest }, ref) => (
     <TextInput
       ref={ref}
-      className={cn('bg-surface rounded-xl p-3 text-base text-text border-2 border-border', hasError && 'border-error', className)}
+      className={cn(
+        'bg-surface rounded-xl p-3 text-base text-text border-2 border-border',
+        hasError && 'border-error',
+        className,
+      )}
       style={[platformFix.input, style]}
       {...rest}
     />
@@ -329,7 +343,19 @@ export const Input = forwardRef<TextInput, InputProps>(
 ```
 
 ### BottomSheet wrapper (TrueSheet)
-Reusable wrapper with visible/onClose pattern. Uses StyleSheet (not NativeWind).
+
+**Library**: `@lodev09/react-native-true-sheet`
+**Purpose**: Reusable bottom sheet with visible/onClose pattern
+**Spec**:
+
+- Props: `visible`, `onClose`, `children`
+- Present/dismiss via ref, track presented state
+- `onDidDismiss` callback to sync state
+- Uses StyleSheet (not NativeWind)
+
+> Fetch `@lodev09/react-native-true-sheet` docs via Context7 before generating.
+
+**Fallback** (verify API):
 
 ```typescript
 import { TrueSheet } from '@lodev09/react-native-true-sheet';
@@ -371,35 +397,36 @@ export function BottomSheet({ visible, onClose, children }: BottomSheetProps): R
 
 ## Default Animation Patterns
 
-| Context | Animation | Implementation |
-|---------|-----------|----------------|
-| Skeleton loading | Pulse opacity 0.3-0.7 | `withRepeat(withTiming(...))` on mount |
-| Timer number change | Scale bump 1.0->1.1->1.0 | `withSequence(withTiming(1.1), withTiming(1.0))` |
-| Timer threshold warning | Color interpolation | `interpolateColor` green->yellow->red |
-| Screen loading -> content | `FadeIn` with 200ms delay | `entering={FadeIn.delay(200)}` |
-| Button press | Scale to 0.95 | `withSpring` on pressIn/pressOut |
-| Header + long list | AnimatedHeaderScrollView | iOS-style large-to-small header on scroll |
+| Context                   | Animation                 | Implementation                                   |
+| ------------------------- | ------------------------- | ------------------------------------------------ |
+| Skeleton loading          | Pulse opacity 0.3-0.7     | `withRepeat(withTiming(...))` on mount           |
+| Timer number change       | Scale bump 1.0->1.1->1.0  | `withSequence(withTiming(1.1), withTiming(1.0))` |
+| Timer threshold warning   | Color interpolation       | `interpolateColor` green->yellow->red            |
+| Screen loading -> content | `FadeIn` with 200ms delay | `entering={FadeIn.delay(200)}`                   |
+| Button press              | Scale to 0.95             | `withSpring` on pressIn/pressOut                 |
+| Header + long list        | AnimatedHeaderScrollView  | iOS-style large-to-small header on scroll        |
 
 **NOT animated by default** (handled by libraries):
+
 - Screen transitions: expo-router handles it
 - Bottom sheet open/close: TrueSheet handles it
 
 ## Error Handling
 
 ```typescript
-import { showToast } from '@/lib/toast';
-import { mapError } from '@/lib/error-mapper';
-import { captureException } from '@/lib/sentry';
-import { useTranslation } from 'react-i18next';
+import { showToast } from "@/lib/toast";
+import { mapError } from "@/lib/error-mapper";
+import { captureException } from "@/lib/sentry";
+import { useTranslation } from "react-i18next";
 
 const { t } = useTranslation();
 
 try {
   await someAction();
-  showToast({ type: 'success', title: t('success.actionComplete') });
+  showToast({ type: "success", title: t("success.actionComplete") });
 } catch (error) {
   captureException(error);
-  showToast({ type: 'error', title: mapError(error, t) });
+  showToast({ type: "error", title: mapError(error, t) });
 }
 ```
 
@@ -438,6 +465,7 @@ describe('Button', () => {
 ## Paywall Legal Requirements (Apple Review 3.1.2)
 
 If app has payments, paywall screen MUST include:
+
 1. **Restore Purchases button** — visible and functional
 2. **Terms of Use link** — real URL
 3. **Privacy Policy link** — real URL
@@ -448,6 +476,7 @@ If app has payments, paywall screen MUST include:
 ## Connectivity Banners (if backend)
 
 Only for apps with a backend dependency. Generate `src/components/ui/connectivity-banners.tsx`:
+
 - Floating pill (top-right, below safe area)
 - Red pill: no internet (NetInfo listener)
 - Yellow pill: internet OK but backend unreachable (periodic health check)
@@ -455,3 +484,5 @@ Only for apps with a backend dependency. Generate `src/components/ui/connectivit
 - Place `<ConnectivityBanners />` in root layout
 
 Requires: `@react-native-community/netinfo`
+
+> Fetch `@react-native-community/netinfo` docs via Context7 before generating.
