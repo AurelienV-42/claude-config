@@ -31,3 +31,6 @@ chrome/
 agent-memory/
 
 .credentials.json
+sessions/
+image-cache/
+mcp-needs-auth-cache.json

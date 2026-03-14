@@ -19,22 +19,26 @@ Argument: path to business doc (e.g., `/indie-2-design ./docs/BUSINESS.md`)
 ## Question Batches
 
 ### Batch 1: Visual Direction
+
 - **Design vibe**: Minimal/clean, glassmorphism/premium, playful/colorful, bold/sporty, luxury/dark? (propose based on domain)
 - **Reference apps**: Propose 3-4 apps with visual descriptions as inspiration
 - **Color mode**: Dark-first, light-first, or both? (default: dark)
 - **Shape language**: Rounded vs sharp? Card-based or flat?
 
 ### Batch 2: Colors
+
 - Propose **3 color palette options** with hex codes, based on domain + vibe
 - Each palette: primary, secondary, accent, background, surface, text, semantic colors (success, warning, error, info)
 - Show how each palette feels different
 
 ### Batch 3: Typography & Spacing
+
 - **Font**: Inter (default) or suggest alternative Google Font with reasoning
 - **Density**: Compact, comfortable, spacious?
 - **Size scale**: Propose header/body/caption sizes
 
 ### Batch 4: Interactions
+
 - **Animation level**: Subtle, moderate, rich?
 - **Haptic feedback**: Which user actions trigger haptics?
 - **Bottom sheet style**: Full-width, inset, with handle?
@@ -44,12 +48,13 @@ Argument: path to business doc (e.g., `/indie-2-design ./docs/BUSINESS.md`)
 
 Write `docs/DESIGN.md` with this exact structure:
 
-```markdown
+````markdown
 # Design System
 
 ## Colors
 
 ### CSS Custom Properties (global.css)
+
 Uses CSS variables for NativeWind v4 — supports alpha modifiers natively.
 
 ```css
@@ -60,9 +65,9 @@ Uses CSS variables for NativeWind v4 — supports alpha modifiers natively.
 
 @layer base {
   :root {
-    --color-primary: 99 102 241;       /* #6366F1 */
+    --color-primary: 99 102 241; /* #6366F1 */
     --color-primary-light: 129 140 248; /* #818CF8 */
-    --color-primary-dark: 79 70 229;   /* #4F46E5 */
+    --color-primary-dark: 79 70 229; /* #4F46E5 */
     --color-secondary: ...;
     --color-accent: ...;
     --color-background: 255 255 255;
@@ -89,10 +94,12 @@ Uses CSS variables for NativeWind v4 — supports alpha modifiers natively.
   }
 }
 ```
+````
 
-*Use RGB triplets (not hex) so Tailwind alpha modifiers work: `bg-primary/50`.*
+_Use RGB triplets (not hex) so Tailwind alpha modifiers work: `bg-primary/50`._
 
 ### Tailwind Config
+
 ```javascript
 // tailwind.config.js colors
 {
@@ -122,15 +129,18 @@ Uses CSS variables for NativeWind v4 — supports alpha modifiers natively.
 ```
 
 ### Token Export (src/theme/tokens.ts)
+
 For use in non-NativeWind contexts (tab bar, status bar, etc.):
+
 ```typescript
 export const colors = {
-  primary: '#6366F1',
-  primaryLight: '#818CF8',
-  primaryDark: '#4F46E5',
+  primary: "#6366F1",
+  primaryLight: "#818CF8",
+  primaryDark: "#4F46E5",
   // ... all hex values for JS usage
 };
 ```
+
 ```
 
 ## Typography
@@ -208,18 +218,20 @@ Map of actions to lucide icon names used throughout the app.
 
 ### Layout
 ```
+
 ┌─────────────────────────┐
-│ Header / Status Bar     │
+│ Header / Status Bar │
 ├─────────────────────────┤
-│                         │
-│   ASCII representation  │
-│   of the screen         │
-│   with approximate      │
-│   component placement   │
-│                         │
+│ │
+│ ASCII representation │
+│ of the screen │
+│ with approximate │
+│ component placement │
+│ │
 ├─────────────────────────┤
-│ Tab Bar                 │
+│ Tab Bar │
 └─────────────────────────┘
+
 ```
 
 ### Component Breakdown
@@ -229,10 +241,12 @@ Map of actions to lucide icon names used throughout the app.
 
 ### Key NativeWind Classes
 ```
+
 container: "flex-1 bg-background"
 header: "px-4 pt-2 pb-4"
 title: "text-2xl font-bold text-text"
 card: "bg-surface rounded-xl p-4 mx-4 mb-3"
+
 ```
 
 ### Interactions
@@ -244,6 +258,7 @@ card: "bg-surface rounded-xl p-4 mx-4 mb-3"
 ```
 
 ## Rules
+
 - Every single screen from BUSINESS.md must have an ASCII mockup
 - ASCII mockups must show realistic content, not placeholders
 - NativeWind classes must be valid and consistent across screens
