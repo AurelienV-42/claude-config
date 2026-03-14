@@ -2,6 +2,8 @@
 
 Folder structure and layout templates for Expo Router projects.
 
+**Before generating layouts and screen templates, fetch relevant library docs via Context7.** Use specs as requirements, fallback code if API unchanged.
+
 ## Full Structure
 
 ```
@@ -115,9 +117,22 @@ Folder structure and layout templates for Expo Router projects.
 
 ### Root Layout (`src/app/_layout.tsx`)
 
-Uses `sonner-native` Toaster (not react-native-toast-message).
-If Sentry: export with `Sentry.wrap(RootLayout)`.
-Always wrap in SafeAreaProvider.
+**Libraries**: `expo-router`, `sonner-native`, `react-native-gesture-handler`, `react-native-safe-area-context`, optionally `@tanstack/react-query`, `@sentry/react-native`
+**Purpose**: App root — providers, status bar, navigation stack, toaster
+**Spec**:
+
+- Wrap in `GestureHandlerRootView` + `SafeAreaProvider`
+- If Supabase: `QueryClientProvider`
+- If Sentry: export with `Sentry.wrap(RootLayout)`, call `initSentry()` in useEffect
+- If RevenueCat: call `initRevenueCat()` in useEffect
+- Toaster from `sonner-native`
+- If backend: `<ConnectivityBanners />`
+- Stack with modals group (`presentation: 'modal'`, `gestureEnabled: false`)
+- Import `global.css` and `@/lib/i18n`
+
+> Fetch `expo-router`, `sonner-native`, and `react-native-gesture-handler` docs via Context7 before generating.
+
+**Fallback** (verify API):
 
 ```typescript
 import { useEffect } from 'react';
@@ -174,6 +189,13 @@ export default RootLayout;
 
 ### Auth Layout (`src/app/(auth)/_layout.tsx`)
 
+**Library**: `expo-router`
+**Spec**: Stack with no headers, transparent background
+
+> Fetch `expo-router` docs via Context7 before generating.
+
+**Fallback** (verify API):
+
 ```typescript
 import { Stack } from 'expo-router';
 
@@ -190,6 +212,17 @@ export default function AuthLayout(): React.ReactElement {
 ```
 
 ### Tab Layout (`src/app/(tabs)/_layout.tsx`)
+
+**Libraries**: `expo-router`, `lucide-react-native`
+**Spec**:
+
+- Tabs with icons from lucide-react-native
+- Colors from `@/theme/tokens`
+- Tab names from BUSINESS.md
+
+> Fetch `expo-router` docs via Context7 before generating.
+
+**Fallback** (verify API):
 
 ```typescript
 import { Tabs } from 'expo-router';
@@ -224,6 +257,11 @@ export default function TabLayout(): React.ReactElement {
 
 ### Modal Layout (`src/app/(modals)/_layout.tsx`)
 
+**Library**: `expo-router`
+**Spec**: Stack with modal presentation, gesture disabled, transparent background
+
+**Fallback** (verify API):
+
 ```typescript
 import { Stack } from 'expo-router';
 
@@ -243,6 +281,11 @@ export default function ModalLayout(): React.ReactElement {
 
 ### Index Redirect (`src/app/index.tsx`)
 
+**Library**: `expo-router`
+**Spec**: Redirect to tabs (or auth if not logged in)
+
+**Fallback** (verify API):
+
 ```typescript
 import { Redirect } from 'expo-router';
 // If auth:
@@ -259,7 +302,7 @@ export default function Index(): React.ReactElement {
 
 ### Screen Template (stack screen)
 
-Every screen wraps in SafeAreaView. If it has inputs, wrap in KeyboardAvoidingView.
+**Spec**: SafeAreaView + BackButton + ScrollView, i18n for strings
 
 ```typescript
 import { View, Text, ScrollView } from 'react-native';
@@ -274,19 +317,17 @@ export default function SettingsScreen(): React.ReactElement {
     <SafeAreaView className="flex-1 bg-background">
       <View className="flex-row items-center px-4 pt-2 pb-4">
         <BackButton />
-        <Text className="text-2xl font-bold text-text ml-2">
-          {t('settings.title')}
-        </Text>
+        <Text className="text-2xl font-bold text-text ml-2">{t('settings.title')}</Text>
       </View>
-      <ScrollView className="flex-1 px-4">
-        {/* Screen content */}
-      </ScrollView>
+      <ScrollView className="flex-1 px-4">{/* Screen content */}</ScrollView>
     </SafeAreaView>
   );
 }
 ```
 
 ### Modal Screen Template
+
+**Spec**: SafeAreaView + CloseButton (top-right, z-10)
 
 ```typescript
 import { View, Text } from 'react-native';
@@ -312,9 +353,15 @@ export default function PaywallScreen(): React.ReactElement {
 
 ### Auth Store (if auth)
 
+**Library**: `zustand`, `@supabase/supabase-js` (Session type)
+
+> Fetch `zustand` and `@supabase/supabase-js` docs via Context7 before generating.
+
+**Fallback** (verify API):
+
 ```typescript
-import { create } from 'zustand';
-import { Session } from '@supabase/supabase-js';
+import { create } from "zustand";
+import { Session } from "@supabase/supabase-js";
 
 interface AuthStore {
   session: Session | null;
@@ -333,8 +380,10 @@ export const useAuthStore = create<AuthStore>((set) => ({
 
 ### Pro Store (if RevenueCat)
 
+No external API dependency — use as-is.
+
 ```typescript
-import { create } from 'zustand';
+import { create } from "zustand";
 
 interface ProStore {
   isPro: boolean;
@@ -351,8 +400,15 @@ export const useProStore = create<ProStore>((set) => ({
 
 ### BackButton (`src/components/ui/back-button.tsx`)
 
+**Libraries**: `expo-router`, `lucide-react-native`
+**Spec**: ChevronLeft icon, hitSlop={8}, calls router.back()
+
+> Fetch `expo-router` and `lucide-react-native` docs via Context7 before generating.
+
+**Fallback** (verify API):
+
 ```typescript
-import { Pressable, Text } from 'react-native';
+import { Pressable } from 'react-native';
 import { useRouter } from 'expo-router';
 import { ChevronLeft } from 'lucide-react-native';
 import { colors } from '@/theme/tokens';
@@ -369,6 +425,11 @@ export function BackButton(): React.ReactElement {
 ```
 
 ### CloseButton (`src/components/ui/close-button.tsx`)
+
+**Libraries**: `expo-router`, `lucide-react-native`
+**Spec**: X icon, hitSlop={8}, calls router.back()
+
+**Fallback** (verify API):
 
 ```typescript
 import { Pressable } from 'react-native';
@@ -391,7 +452,7 @@ export function CloseButton(): React.ReactElement {
 
 ### en.json
 
-Include paywall legal keys if payments enabled. Include connectivity keys if backend.
+Include paywall legal keys if payments enabled. Include connectivity keys if backend. No library dependency — use as-is.
 
 ```json
 {
@@ -467,6 +528,7 @@ Include paywall legal keys if payments enabled. Include connectivity keys if bac
 ```
 
 ### fr.json
+
 Same structure, French translations.
 
 ## Legal Docs
@@ -474,6 +536,7 @@ Same structure, French translations.
 Generate from BUSINESS.md context. Place in `docs/legal/{lang}/`.
 
 ### Privacy Policy
+
 - App name, developer entity
 - What data is collected (or "No data collected" for local-only)
 - How data is stored (SQLite, iCloud, Supabase)
@@ -481,6 +544,7 @@ Generate from BUSINESS.md context. Place in `docs/legal/{lang}/`.
 - Contact email
 
 ### Terms of Use
+
 - Payment terms (lifetime, subscription, free tier)
 - Cancellation/refund policy (Apple handles refunds)
 - Usage restrictions
