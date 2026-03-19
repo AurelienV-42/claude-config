@@ -80,6 +80,7 @@
 - Never commit with failing tests/lint
 - Conventional commits: feat:, fix:, refactor:, test:, docs:
 - Branch: feat/, fix/, refactor/, test/
+- NEVER add "Co-Authored-By", "Created with Claude", or any AI attribution in commit messages
 
 ## MCP Tools
 
