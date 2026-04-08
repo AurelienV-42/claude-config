@@ -8,8 +8,8 @@ No argument needed. Analyzes staged changes vs current branch.
 
 ## Workflow
 
-1. Get staged diff: `git diff --cached`
-2. If no staged changes, abort with message "Nothing staged."
+1. Get all changes: `git diff HEAD` (staged + unstaged). If no output, also check `git status --short` for untracked files.
+2. If no changes at all, abort with message "No changes found."
 3. For each changed file, read the FULL file (not just the diff) to understand context
 4. Also read files that import or are imported by the changed files (1 level deep)
 5. Analyze for side effects (see checklist below)

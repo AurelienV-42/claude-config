@@ -4,21 +4,22 @@
 
 ## Input
 
-No argument needed. Works on staged changes.
+No argument needed. Works on all changes (staged, unstaged, untracked).
 
 ## Workflow
 
-1. Run `git diff --cached` to get staged changes
-2. If nothing staged, abort with "Nothing staged."
-3. Read `CHANGELOG.md` at project root
-4. Determine current version from the latest `## x.y.z` heading
-5. Generate changelog entries for what was done in this session
-6. Append entries under the current version heading
-7. If the version heading doesn't exist yet, ask the user to create it first
-8. Stage `CHANGELOG.md`
-9. Generate a conventional commit message from the changelog entries
-10. Commit everything (code + changelog)
-11. Show the commit hash and changelog entry
+1. Run `git diff HEAD` to get all changes (staged + unstaged). Also check `git status --short` for untracked files.
+2. If no changes at all, abort with "No changes found."
+3. Stage all changes: `git add -A`
+4. Read `CHANGELOG.md` at project root
+5. Determine current version from the latest `## x.y.z` heading
+6. Generate changelog entries for what was done in this session
+7. Append entries under the current version heading
+8. If the version heading doesn't exist yet, ask the user to create it first
+9. Stage `CHANGELOG.md`
+10. Generate a conventional commit message from the changelog entries
+11. Commit everything (code + changelog)
+12. Show the commit hash and changelog entry
 
 ## Changelog Format
 
