@@ -1,10 +1,14 @@
-# /indie-2-design
+---
+description: Design system + ASCII mockups for an Expo React Native app, derived from BUSINESS.md.
+---
+
+# /my-design
 
 > Design system + ASCII mockups for an Expo React Native app.
 
 ## Input
 
-Argument: path to business doc (e.g., `/indie-2-design ./docs/BUSINESS.md`)
+Argument: path to business doc (e.g., `/my-design ./docs/BUSINESS.md`)
 
 ## Output
 
@@ -66,8 +70,8 @@ Uses CSS variables for NativeWind v4 — supports alpha modifiers natively.
 @layer base {
   :root {
     --color-primary: 99 102 241; /* #6366F1 */
-    --color-primary-light: 129 140 248; /* #818CF8 */
-    --color-primary-dark: 79 70 229; /* #4F46E5 */
+    --color-primary-light: 129 140 248;
+    --color-primary-dark: 79 70 229;
     --color-secondary: ...;
     --color-accent: ...;
     --color-background: 255 255 255;
@@ -94,14 +98,12 @@ Uses CSS variables for NativeWind v4 — supports alpha modifiers natively.
   }
 }
 ```
-````
 
 _Use RGB triplets (not hex) so Tailwind alpha modifiers work: `bg-primary/50`._
 
 ### Tailwind Config
 
 ```javascript
-// tailwind.config.js colors
 {
   primary: {
     DEFAULT: 'rgb(var(--color-primary) / <alpha-value>)',
@@ -130,7 +132,7 @@ _Use RGB triplets (not hex) so Tailwind alpha modifiers work: `bg-primary/50`._
 
 ### Token Export (src/theme/tokens.ts)
 
-For use in non-NativeWind contexts (tab bar, status bar, etc.):
+For non-NativeWind contexts (tab bar, status bar, etc.):
 
 ```typescript
 export const colors = {
@@ -140,30 +142,33 @@ export const colors = {
   // ... all hex values for JS usage
 };
 ```
-
-```
+````
 
 ## Typography
 
 ### Font Family
+
 Font name, weights used (400, 500, 600, 700).
 
 ### Size Scale
-| Name | Size | Line Height | Weight | Usage |
-|------|------|-------------|--------|-------|
-| h1   | 28px | 34px        | 700    | Screen titles |
+
+| Name | Size | Line Height | Weight | Usage           |
+| ---- | ---- | ----------- | ------ | --------------- |
+| h1   | 28px | 34px        | 700    | Screen titles   |
 | h2   | 22px | 28px        | 600    | Section headers |
-| h3   | 18px | 24px        | 600    | Card titles |
-| body | 16px | 22px        | 400    | Default text |
-| sm   | 14px | 20px        | 400    | Secondary text |
-| xs   | 12px | 16px        | 400    | Captions, labels |
+| h3   | 18px | 24px        | 600    | Card titles     |
+| body | 16px | 22px        | 400    | Default text    |
+| sm   | 14px | 20px        | 400    | Secondary text  |
+| xs   | 12px | 16px        | 400    | Captions        |
 
 ## Spacing & Radius
 
 ### Spacing Scale
+
 4, 8, 12, 16, 20, 24, 32, 40, 48, 64
 
 ### Border Radius
+
 - sm: 8px
 - md: 12px
 - lg: 16px
@@ -173,41 +178,37 @@ Font name, weights used (400, 500, 600, 700).
 ## Component Styles
 
 ### Buttons
-- Primary: bg, text, border-radius, height, pressed state
-- Secondary: outline style
-- Ghost: text-only
-- Destructive: red variant
+
+- Primary, secondary, ghost, destructive — bg, text, border-radius, height, pressed state.
 
 ### Cards
-- Default card style: bg, border, radius, padding, shadow
-- Elevated variant
-- Interactive (pressable) variant
+
+- Default, elevated, interactive (pressable).
 
 ### Inputs
-- Text input: bg, border, radius, height, focus state
-- Error state
-- Disabled state
+
+- Text input + error + disabled states.
 
 ### Bottom Sheets
-- Background, border-radius, handle style, overlay
+
+- Background, border-radius, handle style, overlay.
 
 ## Animation Patterns
-- Screen transitions: type, duration
-- List items: stagger entrance
-- Buttons: press scale
-- Bottom sheets: spring config
-- Toasts: slide + fade
+
+- Screen transitions, list stagger, button press, sheets, toasts.
 
 ## Haptic Patterns
-| Action | Haptic Type |
-|--------|-------------|
-| Button press | impactLight |
-| Toggle switch | impactMedium |
-| Delete action | notificationWarning |
-| Success | notificationSuccess |
-| Error | notificationError |
+
+| Action        | Haptic Type         |
+| ------------- | ------------------- |
+| Button press  | impactLight         |
+| Toggle switch | impactMedium        |
+| Delete        | notificationWarning |
+| Success       | notificationSuccess |
+| Error         | notificationError   |
 
 ## Icon Set
+
 Map of actions to lucide icon names used throughout the app.
 
 ---
@@ -217,45 +218,42 @@ Map of actions to lucide icon names used throughout the app.
 ## [Screen Name]
 
 ### Layout
+
 ```
-
 ┌─────────────────────────┐
-│ Header / Status Bar │
+│ Header / Status Bar     │
 ├─────────────────────────┤
-│ │
-│ ASCII representation │
-│ of the screen │
-│ with approximate │
-│ component placement │
-│ │
+│                         │
+│ ASCII representation    │
+│ of the screen           │
+│                         │
 ├─────────────────────────┤
-│ Tab Bar │
+│ Tab Bar                 │
 └─────────────────────────┘
-
 ```
 
 ### Component Breakdown
+
 - Header: description + NativeWind classes
 - Content area: description + classes
 - Each interactive element: description + classes
 
 ### Key NativeWind Classes
-```
 
+```
 container: "flex-1 bg-background"
 header: "px-4 pt-2 pb-4"
 title: "text-2xl font-bold text-text"
 card: "bg-surface rounded-xl p-4 mx-4 mb-3"
-
 ```
 
 ### Interactions
+
 - Tap [element]: action
 - Swipe [direction]: action
 - Long press [element]: action
 
 (Repeat for EVERY screen from BUSINESS.md)
-```
 
 ## Rules
 

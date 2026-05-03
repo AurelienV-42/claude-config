@@ -1,3 +1,8 @@
+---
+name: review
+description: Multi-dimension code review (design, accessibility, performance, security) for an Expo React Native project. Use after writing or changing UI/feature code, before opening a PR, or when the user asks for a review. Optionally takes a file/dir path.
+---
+
 # /review
 
 > Multi-dimension code review: design, accessibility, performance, and security in one pass.

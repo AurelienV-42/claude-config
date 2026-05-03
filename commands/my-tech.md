@@ -1,10 +1,14 @@
-# /indie-3-plan-dev
+---
+description: Technical scaffold + Ralph setup for an Expo React Native app, derived from BUSINESS.md and DESIGN.md.
+---
+
+# /my-tech
 
 > Technical scaffold + Ralph setup for an Expo React Native app.
 
 ## Input
 
-Argument: path to business doc (e.g., `/indie-3-plan-dev ./docs/BUSINESS.md`)
+Argument: path to business doc (e.g., `/my-tech ./docs/BUSINESS.md`)
 Also reads `docs/DESIGN.md` if it exists.
 
 ## Output
@@ -15,7 +19,7 @@ Also reads `docs/DESIGN.md` if it exists.
 
 ## Reference Files
 
-This skill uses supporting files in this directory:
+This command uses supporting files in `~/.claude/references/my-tech/`:
 
 - `dependencies.md` — Conditional dependency list
 - `config-files.md` — All config file templates
@@ -28,7 +32,7 @@ This skill uses supporting files in this directory:
 ## Workflow
 
 1. Read BUSINESS.md (argument) and DESIGN.md (if exists)
-2. Read all reference files in this skill directory
+2. Read all reference files in `~/.claude/references/my-tech/`
 3. Ask technical questions in batches
 4. Enter plan mode — present the full scaffold plan
 5. After approval, **fetch current API docs via Context7** for each library in the scaffold
@@ -174,6 +178,7 @@ From BUSINESS.md data model:
 - `src/services/` — Service stubs (Supabase queries or SQLite)
 - `src/hooks/` — TanStack Query hooks per entity (if Supabase)
 - `src/stores/` — Zustand stores for local state
+- **Persistence**: use `react-native-mmkv` (synchronous, ~30x faster, encryption support). Never use `AsyncStorage` — async, slow, unencrypted, deprecated for new projects. For sensitive data, use `expo-secure-store`.
 
 ### 10. Create i18n
 
@@ -258,8 +263,8 @@ Then **customize** each file with project-specific content:
 
 **`.ralph/PROMPT.md`**: Replace template content with:
 
-- Context section from BUSINESS.md (what the app does, target audience, core features)
-- Tech stack from scaffold answers (Expo SDK, DB choice, state management, etc.)
+- Context section from BUSINESS.md
+- Tech stack from scaffold answers
 - **Coding rules from user's global CLAUDE.md**: DRY, KISS, YAGNI, no `any`, absolute imports, max 30 lines/function, kebab-case files, conventional commits
 - Task workflow: pick task -> write test -> implement -> `npm run check` -> mark done
 - Keep the Ralph status reporting block from the template (CRITICAL for Ralph loop)
@@ -275,8 +280,8 @@ Then **customize** each file with project-specific content:
 
 **`.ralph/fix_plan.md`**: Generate from BUSINESS.md P0/P1/P2 features:
 
-- **High Priority**: Core data layer (services, types), main screens with real data, core user flows
-- **Medium Priority**: Payments/paywall (with legal requirements), onboarding, settings, notifications, history
+- **High Priority**: Core data layer, main screens with real data, core user flows
+- **Medium Priority**: Payments/paywall, onboarding, settings, notifications, history
 - **Low Priority**: Animations polish, accessibility, performance optimization
 - **Completed**: Mark scaffold items as done `[x]`
 

@@ -1,5 +1,8 @@
 {
   "permissions": {
-    "allow": ["WebSearch"]
+    "allow": [
+      "WebSearch",
+      "Bash(pipx install *)"
+    ]
   }
 }
