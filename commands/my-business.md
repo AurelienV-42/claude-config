@@ -1,10 +1,14 @@
-# /indie-1-business
+---
+description: Define the business foundation (vision, audience, features, screens, monetization) for an Expo React Native app — outputs docs/BUSINESS.md.
+---
+
+# /my-business
 
 > Define the business foundation for an Expo React Native app.
 
 ## Input
 
-Argument: path to a business idea/spec file (e.g., `/indie-1-business ./idea.md`)
+Argument: path to a business idea/spec file (e.g., `/my-business ./idea.md`)
 
 ## Output
 

@@ -34,3 +34,5 @@ agent-memory/
 sessions/
 image-cache/
 mcp-needs-auth-cache.json
+
+argent*

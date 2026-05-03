@@ -1,4 +1,8 @@
-# /indie-4-prepare-aso
+---
+description: Generate App Store Optimization content (title, subtitle, keywords, description, screenshots) for an Expo React Native app — outputs docs/ASO.md.
+---
+
+# /my-aso
 
 > Generate App Store Optimization content for an Expo React Native app.
 
